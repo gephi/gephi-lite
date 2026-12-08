@@ -206,16 +206,30 @@ export function FunctionEditorModal<T extends Function>(
       title: string;
       description?: ReactNode;
       withSaveAndRun?: boolean;
+      withNameInput?: boolean;
+      initialName?: string;
+      nameLabel?: string;
+      namePlaceholder?: string;
     },
-    { run: boolean; fn: T }
+    { run: boolean; fn: T; name?: string }
   >,
 ) {
   const { t } = useTranslation();
   const { submit, cancel } = props;
-  const { title, description, withSaveAndRun, saveAndRunI18nKey = "common.save-and-run" } = props.arguments;
+  const {
+    title,
+    description,
+    withSaveAndRun,
+    saveAndRunI18nKey = "common.save-and-run",
+    withNameInput,
+    initialName,
+    nameLabel,
+    namePlaceholder,
+  } = props.arguments;
+  const [name, setName] = useState(initialName ?? "");
   const { content, getFunction } = useFunctionEditor({
     ...props.arguments,
-    onSubmit: (fn: T) => submit({ run: true, fn }),
+    onSubmit: (fn: T) => submit({ run: true, fn, name: withNameInput ? name : undefined }),
     fullEditor: true,
   });
 
@@ -223,16 +237,35 @@ export function FunctionEditorModal<T extends Function>(
     (run: boolean) => {
       const fn = getFunction();
       if (fn) {
-        submit({ run, fn });
+        submit({ run, fn, name: withNameInput ? name : undefined });
       }
     },
-    [getFunction, submit],
+    [getFunction, name, submit, withNameInput],
   );
 
   return (
     <Modal className="modal-xl" bodyClassName="p-0" title={title} onClose={() => cancel()} onSubmit={() => save(true)}>
       <>
         {description}
+        {withNameInput && (
+          <div className="mx-3 mb-3 d-flex align-items-center gl-gap-2">
+            {nameLabel && (
+              <label htmlFor="function-editor-name" className="col-form-label flex-shrink-0">
+                {nameLabel}
+              </label>
+            )}
+            <input
+              id="function-editor-name"
+              type="text"
+              className="form-control w-auto"
+              size={32}
+              value={name}
+              placeholder={namePlaceholder}
+              aria-label={nameLabel ?? namePlaceholder}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+        )}
         {content}
       </>
 

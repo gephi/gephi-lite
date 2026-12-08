@@ -149,6 +149,10 @@ export function filterGraph<G extends DatalessGraph | SigmaGraph>(
 }
 
 export function getFilterFingerprint(filter: FilterType): string {
+  if (filter.type === "script") {
+    const { name: _name, ...rest } = filter;
+    return gephiLiteStringify(rest);
+  }
   return gephiLiteStringify(filter);
 }
 
