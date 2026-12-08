@@ -22,6 +22,7 @@ export interface TermsFilterType extends BaseFilter {
 
 export interface ScriptFilterType extends Omit<BaseFilter, "field"> {
   type: "script";
+  name?: string;
   script?: (itemID: string, attributes: ItemData, fullGraph: FullGraph) => boolean;
 }
 

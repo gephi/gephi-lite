@@ -49,7 +49,7 @@ const FilterInStack: FC<{
               )}
               {(filter.type === "range" || filter.type === "terms") && staticDynamicAttributeLabel(filter.field)}
               {filter.type === "topological" && t(`filters.topology.${filter.topologicalFilterId}.label`)}
-              {filter.type === "script" && t("filters.script")}
+              {filter.type === "script" && (filter.name?.trim() || t("filters.script"))}
 
               {filter.type === "missingValue" && t("filters.missingValues")}
             </span>

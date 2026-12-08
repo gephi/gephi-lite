@@ -327,6 +327,8 @@
     "nodes_fields": "Nodes attributes",
     "script": "Custom filter",
     "script_description": "Write the filter function in JavaScript in the code editor below.",
+    "script_name": "Filter name",
+    "script_name_placeholder": "Name this custom filter...",
     "title": "Filters",
     "topological": "Topology",
     "topology": {

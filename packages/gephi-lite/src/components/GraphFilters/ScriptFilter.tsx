@@ -73,6 +73,10 @@ export const ScriptFilter: FC<{
                 component: FunctionEditorModal<NonNullable<ScriptFilterType["script"]>>,
                 arguments: {
                   title: t("filters.script"),
+                  withNameInput: true,
+                  initialName: filter.name,
+                  nameLabel: t("filters.script_name"),
+                  namePlaceholder: t("filters.script_name_placeholder"),
                   description: (
                     <div className="m-3">
                       <p className="mb-0">{t("filters.script_description")}</p>
@@ -112,8 +116,8 @@ export const ScriptFilter: FC<{
                     if (!isBoolean(result)) throw new Error("Function must return a boolean");
                   },
                 },
-                beforeSubmit: ({ fn }) => {
-                  updateFilter(filterIndex, { ...filter, script: fn });
+                beforeSubmit: ({ fn, name }) => {
+                  updateFilter(filterIndex, { ...filter, script: fn, name: name?.trim() || undefined });
                 },
               });
             }}
