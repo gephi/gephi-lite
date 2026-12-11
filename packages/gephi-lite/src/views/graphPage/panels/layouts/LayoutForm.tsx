@@ -292,15 +292,17 @@ export const LayoutForm: FC<{
                                 title: t("layouts.script.title"),
                                 description: (
                                   <div className="m-3">
-                                    <p className="mb-0">{t("layouts.script.description")}</p>
-                                    <Link
-                                      to="https://docs.gephi.org/lite/user-manual/custom-scripts"
-                                      title={t("common.help")}
-                                      target="_blank"
-                                    >
-                                      {t("common.see-documentation")}
-                                      <ExternalLinkIcon className="ms-1" />
-                                    </Link>
+                                    <p className="mb-0">
+                                      {t("layouts.script.description")}{" "}
+                                      <Link
+                                        to="https://docs.gephi.org/lite/user-manual/custom-scripts"
+                                        title={t("common.help")}
+                                        target="_blank"
+                                      >
+                                        {t("common.see-documentation")}
+                                        <ExternalLinkIcon className="ms-1" />
+                                      </Link>
+                                    </p>
                                   </div>
                                 ),
                                 withSaveAndRun: true,

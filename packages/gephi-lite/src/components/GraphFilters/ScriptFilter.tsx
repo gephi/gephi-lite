@@ -79,15 +79,17 @@ export const ScriptFilter: FC<{
                   namePlaceholder: t("filters.script_name_placeholder"),
                   description: (
                     <div className="m-3">
-                      <p className="mb-0">{t("filters.script_description")}</p>
-                      <Link
-                        to="https://docs.gephi.org/lite/user-manual/custom-scripts"
-                        title={t("common.help")}
-                        target="_blank"
-                      >
-                        {t("common.see-documentation")}
-                        <ExternalLinkIcon className="ms-1" />
-                      </Link>
+                      <p className="mb-0">
+                        {t("filters.script_description")}{" "}
+                        <Link
+                          to="https://docs.gephi.org/lite/user-manual/custom-scripts"
+                          title={t("common.help")}
+                          target="_blank"
+                        >
+                          {t("common.see-documentation")}
+                          <ExternalLinkIcon className="ms-1" />
+                        </Link>
+                      </p>
                     </div>
                   ),
                   functionJsDoc: getScriptJsDoc(filter.itemType),
